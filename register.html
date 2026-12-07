@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WONA — Ro‘yxatdan o‘tish</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .register-box {
+            width: 360px;
+            max-width: 90%;
+            margin: 80px auto;
+            padding: 30px;
+            background: #21101d;
+            border: 1px solid #e83b91;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .register-box h2 {
+            color: #ff65b5;
+            margin-bottom: 20px;
+        }
+
+        .register-box input {
+            width: 100%;
+            padding: 13px;
+            margin: 9px 0;
+            background: #120b11;
+            border: 1px solid #a83b79;
+            border-radius: 8px;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .register-box button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 15px;
+            background: #e83b91;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+        }
+
+        #message {
+            color: #ff8acb;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-box">
+    <h2>🌸 WONA'ga qo‘shilish</h2>
+
+    <form id="registerForm">
+        <input
+            type="text"
+            id="username"
+            placeholder="Foydalanuvchi nomi"
+            required
+        >
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Email"
+            required
+        >
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Parol (kamida 6 ta belgi)"
+            minlength="6"
+            required
+        >
+
+        <button type="submit" id="registerBtn">
+            Ro‘yxatdan o‘tish
+        </button>
+    </form>
+
+    <p id="message"></p>
+
+    <a href="login.html" style="color:#ff8acb;">
+        Akkauntingiz bormi? Kirish
+    </a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+const form = document.getElementById("registerForm");
+const message = document.getElementById("message");
+const button = document.getElementById("registerBtn");
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (username.length < 3) {
+        message.textContent = "Username kamida 3 ta belgidan iborat bo‘lsin!";
+        return;
+    }
+
+    if (password.length < 6) {
+        message.textContent = "Parol kamida 6 ta belgi bo‘lishi kerak!";
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Yaratilmoqda...";
+    message.textContent = "Supabase bilan bog‘lanmoqda...";
+
+    try {
+        const { data, error } =
+            await window.wonaSupabase.auth.signUp({
+                email: email,
+                password: password,
+                options: {
+                    data: {
+                        username: username
+                    }
+                }
+            });
+
+        if (error) {
+            message.textContent = "Xatolik: " + error.message;
+            return;
+        }
+
+        if (data.session) {
+            message.textContent =
+                "Akkaunt yaratildi! WONA'ga xush kelibsiz! 💗";
+
+            setTimeout(() => {
+                window.location.href = "choose-idol.html";
+            }, 1500);
+
+        } else {
+            message.textContent =
+                "Akkaunt yaratildi! Emailingizni tasdiqlang, keyin tizimga kiring. 💗";
+        }
+
+    } catch (error) {
+        message.textContent = "Xatolik: " + error.message;
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Ro‘yxatdan o‘tish";
+    }
+});
+</script>
+
+</body>
+</html>

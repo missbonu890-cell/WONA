@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WONA — My Profile</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #100810;
+    color: white;
+}
+
+header {
+    padding: 22px;
+    background: #240d20;
+    border-bottom: 1px solid #713052;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    color: #ff83c5;
+    margin: 0;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 15px;
+}
+
+.profile-card {
+    background: linear-gradient(145deg, #35152d, #1d101d);
+    border: 1px solid #a83d79;
+    border-radius: 25px;
+    padding: 35px 20px;
+    text-align: center;
+    box-shadow: 0 0 30px #e94b9c20;
+}
+
+.avatar {
+    width: 135px;
+    height: 135px;
+    margin: auto;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff83c5, #8e2867);
+    border: 4px solid #ffb2dc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+    box-shadow: 0 0 25px #e94b9c60;
+}
+
+h2 {
+    color: #ff83c5;
+    margin-top: 20px;
+}
+
+.subtitle {
+    color: #c9a9bf;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.stat {
+    background: #3a1932;
+    padding: 20px 10px;
+    border-radius: 15px;
+    border: 1px solid #713052;
+}
+
+.stat h3 {
+    color: #ff83c5;
+    font-size: 14px;
+}
+
+.stat p {
+    font-size: 17px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+button {
+    padding: 13px 22px;
+    border: none;
+    border-radius: 12px;
+    background: #e94b9c;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #ff83c5;
+    color: #240d20;
+}
+
+.secondary {
+    background: #542344;
+}
+
+#message {
+    color: #ff83c5;
+    margin-top: 20px;
+}
+
+@media(max-width: 550px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🌸 WONA</h1>
+    <a href="index.html">Bosh sahifa</a>
+</header>
+
+<main class="container">
+
+    <div class="profile-card">
+
+        <div class="avatar">🌸</div>
+
+        <h2 id="username">Yuklanmoqda...</h2>
+        <p class="subtitle">WONA MEMBER 💗</p>
+
+        <div class="stats">
+
+            <div class="stat">
+                <h3>💎 RAM</h3>
+                <p id="ram">...</p>
+            </div>
+
+            <div class="stat">
+                <h3>🎤 GURUH</h3>
+                <p id="group">...</p>
+            </div>
+
+            <div class="stat">
+                <h3>💗 IDOL</h3>
+                <p id="idol">...</p>
+            </div>
+
+        </div>
+
+        <div class="buttons">
+            <button onclick="location.href='choose-idol.html'">
+                Idol tanlash
+            </button>
+
+            <button class="secondary"
+                onclick="location.href='market.html'">
+                🛍️ Market
+            </button>
+
+            <button class="secondary" id="logoutBtn">
+                Chiqish
+            </button>
+        </div>
+
+        <p id="message"></p>
+
+    </div>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+async function loadProfile() {
+
+    const message = document.getElementById("message");
+
+    const { data: authData, error: authError } =
+        await window.wonaSupabase.auth.getUser();
+
+    if (authError || !authData.user) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    const { data, error } = await window.wonaSupabase
+        .from("profiles")
+        .select("username, ram, group_name, idol_name")
+        .eq("user_id", authData.user.id)
+        .single();
+
+    if (error) {
+        message.textContent = "Profilni yuklashda xatolik!";
+        console.error(error);
+        return;
+    }
+
+    document.getElementById("username").textContent =
+        data.username || "WONA MEMBER";
+
+    document.getElementById("ram").textContent =
+        data.ram ?? 100;
+
+    document.getElementById("group").textContent =
+        data.group_name || "Tanlanmagan";
+
+    document.getElementById("idol").textContent =
+        data.idol_name || "Tanlanmagan";
+
+    if (!data.group_name || !data.idol_name) {
+        message.textContent =
+            "💗 Profilingizni to‘ldirish uchun idol tanlang!";
+    }
+}
+
+document.getElementById("logoutBtn")
+.addEventListener("click", async function() {
+
+    const { error } =
+        await window.wonaSupabase.auth.signOut();
+
+    if (error) {
+        document.getElementById("message").textContent =
+            "Chiqishda xatolik yuz berdi!";
+        return;
+    }
+
+    window.location.href = "login.html";
+});
+
+loadProfile();
+</script>
+
+</body>
+</html>

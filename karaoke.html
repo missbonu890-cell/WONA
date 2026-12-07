@@ -1,0 +1,211 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WONA KARAOKE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #fff0f6;
+            font-family: Arial, sans-serif;
+            color: #803456;
+        }
+
+        header {
+            text-align: center;
+            padding: 25px;
+            background: #ffb6d2;
+            border-radius: 20px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #8b2853;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 25px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 18px;
+            box-shadow: 0 4px 12px #e8a8c4;
+        }
+
+        h2 {
+            color: #c04479;
+        }
+
+        button {
+            background: #ed78a8;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            margin: 6px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #c94f83;
+        }
+
+        .song {
+            border: 1px solid #f3c1d5;
+            border-radius: 12px;
+            padding: 12px;
+            margin: 12px 0;
+        }
+
+        .song h3 {
+            margin: 5px;
+        }
+
+        #songText, #modeText, #groupText {
+            background: #fff0f6;
+            padding: 14px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .back {
+            display: inline-block;
+            color: #a33365;
+            margin-top: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎤 WONA KARAOKE</h1>
+    <p>Sevimli guruhlaring bilan qo‘shiq kuyla!</p>
+</header>
+
+<div class="container">
+
+    <section class="card">
+        <h2>🎀 Guruhni tanla</h2>
+
+        <button onclick="chooseGroup('BLACKPINK')">
+            BLACKPINK
+        </button>
+
+        <button onclick="chooseGroup('BABYMONSTER')">
+            BABYMONSTER
+        </button>
+
+        <p id="groupText">Hali guruh tanlanmagan.</p>
+    </section>
+
+    <section class="card">
+        <h2>🎵 Qo‘shiq rejimi</h2>
+
+        <button onclick="chooseMode('Original')">
+            Original
+        </button>
+
+        <button onclick="chooseMode('Instrumental')">
+            Instrumental
+        </button>
+
+        <p id="modeText">Hali rejim tanlanmagan.</p>
+    </section>
+
+    <section class="card">
+        <h2>🎧 BLACKPINK qo‘shiqlari</h2>
+
+        <div class="song">
+            <h3>DDU-DU DDU-DU</h3>
+            <button onclick="chooseSong('DDU-DU DDU-DU', 'Original')">
+                Original
+            </button>
+            <button onclick="chooseSong('DDU-DU DDU-DU', 'Instrumental')">
+                Instrumental
+            </button>
+        </div>
+
+        <div class="song">
+            <h3>Kill This Love</h3>
+            <button onclick="chooseSong('Kill This Love', 'Original')">
+                Original
+            </button>
+            <button onclick="chooseSong('Kill This Love', 'Instrumental')">
+                Instrumental
+            </button>
+        </div>
+
+        <div class="song">
+            <h3>How You Like That</h3>
+            <button onclick="chooseSong('How You Like That', 'Original')">
+                Original
+            </button>
+            <button onclick="chooseSong('How You Like That', 'Instrumental')">
+                Instrumental
+            </button>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>💎 BABYMONSTER qo‘shiqlari</h2>
+
+        <div class="song">
+            <h3>DRIP</h3>
+            <button onclick="chooseSong('DRIP', 'Original')">
+                Original
+            </button>
+            <button onclick="chooseSong('DRIP', 'Instrumental')">
+                Instrumental
+            </button>
+        </div>
+
+        <div class="song">
+            <h3>SHEESH</h3>
+            <button onclick="chooseSong('SHEESH', 'Original')">
+                Original
+            </button>
+            <button onclick="chooseSong('SHEESH', 'Instrumental')">
+                Instrumental
+            </button>
+        </div>
+
+        <div class="song">
+            <h3>BATTER UP</h3>
+            <button onclick="chooseSong('BATTER UP', 'Original')">
+                Original
+            </button>
+            <button onclick="chooseSong('BATTER UP', 'Instrumental')">
+                Instrumental
+            </button>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>🎤 Tanlangan qo‘shiq</h2>
+        <p id="songText">Hali qo‘shiq tanlanmagan.</p>
+    </section>
+
+    <a class="back" href="index.html">← Bosh sahifaga qaytish</a>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

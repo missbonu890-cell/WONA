@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WONA — Idol tanlash</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 25px;
+    background: #100810;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+h1 { color: #ff83c5; }
+select, button {
+    padding: 13px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+}
+select { background: #3a1932; color: white; }
+button {
+    background: #e94b9c;
+    color: white;
+    cursor: pointer;
+}
+#members {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+.member {
+    width: 140px;
+    padding: 18px 8px;
+    border-radius: 12px;
+    background: #32152b;
+    border: 1px solid #a83d79;
+}
+.member button { width: 90%; }
+.member button:disabled {
+    background: #555;
+    cursor: not-allowed;
+}
+#message { color: #ff83c5; }
+</style>
+</head>
+
+<body>
+
+<h1>🌸 WONA</h1>
+<h2>Sevimli idolingni tanla!</h2>
+
+<select id="groupSelect">
+    <option value="">Guruhni tanla</option>
+    <option>BLACKPINK</option>
+    <option>BABYMONSTER</option>
+    <option>BTS</option>
+    <option>TWICE</option>
+    <option>STRAY KIDS</option>
+    <option>aespa</option>
+    <option>IVE</option>
+    <option>ENHYPEN</option>
+    <option>LE SSERAFIM</option>
+    <option>NewJeans</option>
+    <option>ITZY</option>
+    <option>SEVENTEEN</option>
+</select>
+
+<div id="members"></div>
+<p id="message"></p>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+
+<script>
+const groupSelect = document.getElementById("groupSelect");
+const members = document.getElementById("members");
+const message = document.getElementById("message");
+
+let currentUser = null;
+
+async function start() {
+    const { data, error } =
+        await window.wonaSupabase.auth.getUser();
+
+    if (error || !data.user) {
+        location.href = "login.html";
+        return;
+    }
+
+    currentUser = data.user;
+}
+
+async function loadMembers() {
+    members.innerHTML = "Yuklanmoqda...";
+    message.textContent = "";
+
+    const group = groupSelect.value;
+
+    if (!group) {
+        members.innerHTML = "";
+        return;
+    }
+
+    const { data: idols, error } = await window.wonaSupabase
+        .from("idol_members")
+        .select("idol_name")
+        .eq("group_name", group);
+
+    if (error) {
+        members.textContent = "Idollarni yuklashda xatolik!";
+        console.error(error);
+        return;
+    }
+
+    const { data: profiles, error: profileError } =
+        await window.wonaSupabase
+        .from("profiles")
+        .select("user_id, idol_name")
+        .eq("group_name", group);
+
+    if (profileError) {
+        members.textContent = "Band idollarni tekshirib bo'lmadi!";
+        console.error(profileError);
+        return;
+    }
+
+    members.innerHTML = "";
+
+    idols.forEach(idol => {
+        const taken = profiles.some(profile =>
+            profile.idol_name === idol.idol_name &&
+            profile.user_id !== currentUser.id
+        );
+
+        const card = document.createElement("div");
+        card.className = "member";
+
+        const name = document.createElement("h3");
+        name.textContent = idol.idol_name;
+
+        const button = document.createElement("button");
+        button.textContent = taken ? "Band" : "Tanlash";
+        button.disabled = taken;
+
+        button.addEventListener("click", () =>
+            chooseIdol(idol.idol_name)
+        );
+
+        card.append(name, button);
+        members.appendChild(card);
+    });
+}
+
+async function chooseIdol(idolName) {
+    message.textContent = "Saqlanmoqda...";
+
+    const { error } = await window.wonaSupabase
+        .from("profiles")
+        .update({
+            group_name: groupSelect.value,
+            idol_name: idolName
+        })
+        .eq("user_id", currentUser.id);
+
+    if (error) {
+        message.textContent =
+            "Xatolik! Bu idol boshqa odam tomonidan tanlangan bo'lishi mumkin.";
+        console.error(error);
+        await loadMembers();
+        return;
+    }
+
+    message.textContent = "Idoling muvaffaqiyatli tanlandi! 💗";
+
+    setTimeout(() => {
+        location.href = "profile.html";
+    }, 1200);
+}
+
+groupSelect.addEventListener("change", loadMembers);
+
+start();
+</script>
+
+</body>
+</html>
