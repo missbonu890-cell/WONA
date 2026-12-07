@@ -74,7 +74,7 @@
             margin: 5px;
         }
 
-        #songText, #modeText, #groupText {
+        .result {
             background: #fff0f6;
             padding: 14px;
             border-radius: 12px;
@@ -111,7 +111,9 @@
             BABYMONSTER
         </button>
 
-        <p id="groupText">Hali guruh tanlanmagan.</p>
+        <p class="result" id="groupText">
+            Hali guruh tanlanmagan.
+        </p>
     </section>
 
     <section class="card">
@@ -125,40 +127,30 @@
             Instrumental
         </button>
 
-        <p id="modeText">Hali rejim tanlanmagan.</p>
+        <p class="result" id="modeText">
+            Hali rejim tanlanmagan.
+        </p>
     </section>
 
     <section class="card">
-        <h2>🎧 BLACKPINK qo‘shiqlari</h2>
+        <h2>🖤 BLACKPINK qo‘shiqlari</h2>
 
         <div class="song">
             <h3>DDU-DU DDU-DU</h3>
-            <button onclick="chooseSong('DDU-DU DDU-DU', 'Original')">
-                Original
-            </button>
-            <button onclick="chooseSong('DDU-DU DDU-DU', 'Instrumental')">
-                Instrumental
-            </button>
+            <button onclick="chooseSong('DDU-DU DDU-DU', 'Original')">Original</button>
+            <button onclick="chooseSong('DDU-DU DDU-DU', 'Instrumental')">Instrumental</button>
         </div>
 
         <div class="song">
             <h3>Kill This Love</h3>
-            <button onclick="chooseSong('Kill This Love', 'Original')">
-                Original
-            </button>
-            <button onclick="chooseSong('Kill This Love', 'Instrumental')">
-                Instrumental
-            </button>
+            <button onclick="chooseSong('Kill This Love', 'Original')">Original</button>
+            <button onclick="chooseSong('Kill This Love', 'Instrumental')">Instrumental</button>
         </div>
 
         <div class="song">
             <h3>How You Like That</h3>
-            <button onclick="chooseSong('How You Like That', 'Original')">
-                Original
-            </button>
-            <button onclick="chooseSong('How You Like That', 'Instrumental')">
-                Instrumental
-            </button>
+            <button onclick="chooseSong('How You Like That', 'Original')">Original</button>
+            <button onclick="chooseSong('How You Like That', 'Instrumental')">Instrumental</button>
         </div>
     </section>
 
@@ -167,41 +159,51 @@
 
         <div class="song">
             <h3>DRIP</h3>
-            <button onclick="chooseSong('DRIP', 'Original')">
-                Original
-            </button>
-            <button onclick="chooseSong('DRIP', 'Instrumental')">
-                Instrumental
-            </button>
+            <button onclick="chooseSong('DRIP', 'Original')">Original</button>
+            <button onclick="chooseSong('DRIP', 'Instrumental')">Instrumental</button>
         </div>
 
         <div class="song">
             <h3>SHEESH</h3>
-            <button onclick="chooseSong('SHEESH', 'Original')">
-                Original
-            </button>
-            <button onclick="chooseSong('SHEESH', 'Instrumental')">
-                Instrumental
-            </button>
+            <button onclick="chooseSong('SHEESH', 'Original')">Original</button>
+            <button onclick="chooseSong('SHEESH', 'Instrumental')">Instrumental</button>
         </div>
 
         <div class="song">
             <h3>BATTER UP</h3>
-            <button onclick="chooseSong('BATTER UP', 'Original')">
-                Original
-            </button>
-            <button onclick="chooseSong('BATTER UP', 'Instrumental')">
-                Instrumental
-            </button>
+            <button onclick="chooseSong('BATTER UP', 'Original')">Original</button>
+            <button onclick="chooseSong('BATTER UP', 'Instrumental')">Instrumental</button>
         </div>
     </section>
 
     <section class="card">
-        <h2>🎤 Tanlangan qo‘shiq</h2>
-        <p id="songText">Hali qo‘shiq tanlanmagan.</p>
+        <h2>🎧 Tanlangan qo‘shiq</h2>
+        <p class="result" id="songText">
+            Hali qo‘shiq tanlanmagan.
+        </p>
     </section>
 
-    <a class="back" href="index.html">← Bosh sahifaga qaytish</a>
+    <section class="card">
+        <h2>🎤 Karaoke'da qatnashish</h2>
+
+        <p>Qanday qatnashmoqchisiz?</p>
+
+        <button onclick="chooseRole('performer')">
+            🎤 Ishtirokchi
+        </button>
+
+        <button onclick="chooseRole('spectator')">
+            👀 Tomoshabin
+        </button>
+
+        <p class="result" id="roleText">
+            Hali rol tanlanmagan.
+        </p>
+    </section>
+
+    <a class="back" href="index.html">
+        ← Bosh sahifaga qaytish
+    </a>
 
 </div>
 
